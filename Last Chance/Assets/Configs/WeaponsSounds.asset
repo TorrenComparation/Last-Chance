@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85613e0fde567a24d82c536a55e67fe5, type: 3}
+  m_Name: WeaponsSounds
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponsSoundConfig
+  weaponSound:
+  - weapon: 0
+    attackSound:
+    - {fileID: 8300000, guid: a6091b83bd03e5c4f95d983f57b241e8, type: 3}
+    - {fileID: 8300000, guid: 6d71d510e79019b4bb3d39e110fb35a2, type: 3}
+    - {fileID: 8300000, guid: 76bdde1f47533f946ba8077865024ef6, type: 3}
+    hitSound:
+    - {fileID: 8300000, guid: ca312b171724ecb41b1e621f0a0f7115, type: 3}
+    - {fileID: 8300000, guid: bc071f0f7f948ca4da00c90b688da7a4, type: 3}
+  - weapon: 1
+    attackSound: []
+    hitSound: []
