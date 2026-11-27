@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85613e0fde567a24d82c536a55e67fe5, type: 3}
   m_Name: WeaponsSounds
   m_EditorClassIdentifier: Assembly-CSharp::WeaponsSoundConfig
-  weaponSound:
+  guns:
+  - weapon: 1
+    attackSound: []
+    hitSound: []
+  meleeWeapons:
   - weapon: 0
     attackSound:
     - {fileID: 8300000, guid: a6091b83bd03e5c4f95d983f57b241e8, type: 3}
@@ -21,6 +25,3 @@ MonoBehaviour:
     hitSound:
     - {fileID: 8300000, guid: ca312b171724ecb41b1e621f0a0f7115, type: 3}
     - {fileID: 8300000, guid: bc071f0f7f948ca4da00c90b688da7a4, type: 3}
-  - weapon: 1
-    attackSound: []
-    hitSound: []
