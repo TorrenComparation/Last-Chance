@@ -9,10 +9,6 @@ public class MeleeWeapomAttack : MonoBehaviour
     [SerializeField] private WeaponsSoundConfig weaponsSoundConfig;
 
     private float timeBetweenAttack;
-
-
-
-
     private WeaponTypes.Weapons weapon;
 
     private void Update()
