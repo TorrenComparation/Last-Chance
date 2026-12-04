@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [RequireComponent(typeof(CharacterController))]
-public class Playerhealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     [Tooltip("Maximum player health.")]

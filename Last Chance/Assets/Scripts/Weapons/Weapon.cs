@@ -5,5 +5,5 @@ public class Weapon
 {
     public WeaponTypes.Weapons weapon;
     public List<AudioClip> attackSound;
-    public List<AudioClip> hitSound;
+    public List<AudioClip> extraSounds;
 }

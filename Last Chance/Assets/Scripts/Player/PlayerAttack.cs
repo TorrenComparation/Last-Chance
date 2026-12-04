@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -8,23 +9,44 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private AudioSource attackSource;
     [SerializeField] private WeaponsConfig weaponsConfig;
 
+    [Header("Range Attack")]
+    [SerializeField] private Camera playerCamera;
+    [SerializeField] private float fireRange = 100f;
+    [SerializeField] private LayerMask hitLayers;
+
     private float timeBetweenAttack;
-    
+
 
     private void Update()
     {
-        if (timeBetweenAttack < 0)
-        {
-            if (Input.GetKeyDown(KeyCode.Mouse0))
-            {
-                ToSmash();
-
-                timeBetweenAttack = startTimeBetweenAttack;
-            }
-        }
-        else
+        if (timeBetweenAttack > 0)
         {
             timeBetweenAttack -= Time.deltaTime;
+            return;
+        }
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (weapon == WeaponTypes.Weapons.Gun)
+            {
+                ToFire();
+            }
+            else
+            {
+                ToSmash();
+            }
+
+            timeBetweenAttack = startTimeBetweenAttack;
+        }
+    }
+
+    private void ToFire()
+    {
+        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+        if (Physics.Raycast(ray, out RaycastHit hit, fireRange, hitLayers))
+        {
+            
         }
     }
 
@@ -36,40 +58,34 @@ public class PlayerAttack : MonoBehaviour
 
     private void MakeRandomSound()
     {
-        int randomNumber = -1;
-
-        for (int i = 0; i < weaponsConfig.guns.Capacity; i++)
+        foreach (var gun in weaponsConfig.guns)
         {
-            if(weaponsConfig.guns[i].weapon == weapon)
+            if (gun.weapon == weapon)
             {
-                randomNumber = Random.Range(0, weaponsConfig.guns.Capacity + 1);
-
-                if (weaponsConfig.guns[i].attackSound.Capacity > 0)
-                {
-                    attackSource.clip = weaponsConfig.guns[i].attackSound[randomNumber];
-                    attackSource.Play();
-                }
-                
+                PlayRandomSound(gun.attackSound);
+                return;
             }
         }
-        
-        if(randomNumber == -1)
-        {
-            for (int i = 0; i < weaponsConfig.meleeWeapons.Capacity; i++)
-            {
-                if (weaponsConfig.meleeWeapons[i].weapon == weapon)
-                {
-                    randomNumber = Random.Range(0, weaponsConfig.meleeWeapons.Capacity + 1);
 
-                    if (weaponsConfig.meleeWeapons[i].attackSound.Capacity > 0)
-                    {
-                        attackSource.clip = weaponsConfig.meleeWeapons[i].attackSound[randomNumber];
-                        attackSource.Play();
-                    }
-                }
+        foreach (var melee in weaponsConfig.meleeWeapons)
+        {
+            if (melee.weapon == weapon)
+            {
+                PlayRandomSound(melee.attackSound);
+                return;
             }
         }
+
     }
 
+    private void PlayRandomSound(List<AudioClip> sounds)
+    {
+        if (sounds == null || sounds.Count == 0)
+            return;
 
+        int randomNumber = Random.Range(0, sounds.Count);
+
+        attackSource.clip = sounds[randomNumber];
+        attackSource.Play();
+    }
 }

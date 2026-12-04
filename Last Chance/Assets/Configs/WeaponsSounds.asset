@@ -14,14 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponsSoundConfig
   guns:
   - weapon: 1
-    attackSound: []
-    hitSound: []
+    attackSound:
+    - {fileID: 8300000, guid: df4033e2b51d943489bafdf79518947a, type: 3}
+    - {fileID: 8300000, guid: a56b9ac195ba11b45b1ceb204e37e030, type: 3}
+    - {fileID: 8300000, guid: 6f55502809120db45a237abaaf8ca094, type: 3}
+    - {fileID: 8300000, guid: 59b305190cdba4349ae578e4ceef2299, type: 3}
+    extraSounds:
+    - {fileID: 8300000, guid: 3b1f3d72c0da37b41ab97ee067da9733, type: 3}
   meleeWeapons:
   - weapon: 0
     attackSound:
     - {fileID: 8300000, guid: a6091b83bd03e5c4f95d983f57b241e8, type: 3}
     - {fileID: 8300000, guid: 6d71d510e79019b4bb3d39e110fb35a2, type: 3}
     - {fileID: 8300000, guid: 76bdde1f47533f946ba8077865024ef6, type: 3}
-    hitSound:
+    extraSounds:
     - {fileID: 8300000, guid: ca312b171724ecb41b1e621f0a0f7115, type: 3}
     - {fileID: 8300000, guid: bc071f0f7f948ca4da00c90b688da7a4, type: 3}
