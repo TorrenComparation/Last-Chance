@@ -1,5 +1,6 @@
 ﻿<Solution>
   <Project Path="ithappy.Apocalypse_Free.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Polyperfect.Common.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>
