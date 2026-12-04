@@ -1,81 +1,57 @@
+
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
-    [Header("Movement")]
-    [Tooltip("Player walking speed.")]
-    [SerializeField] private float walkSpeed = 4f;
 
-    [Tooltip("Player running speed while holding Shift.")]
-    [SerializeField] private float runSpeed = 7f;
-
-    [Header("Jump and Gravity")]
-    [Tooltip("Maximum jump height in meters.")]
+    [Header("Движение")]
+    [SerializeField] private float walkSpeed = 5f;
+    [SerializeField] private float sprintSpeed = 8f;
     [SerializeField] private float jumpHeight = 1.5f;
+    [SerializeField] private float gravity = -19.62f;
 
-    [Tooltip("Gravity applied to the player. Use a negative value.")]
-    [SerializeField] private float gravity = -20f;
+    [Header("Мышь")]
+    [SerializeField] private float mouseSensitivity = 2f;
+    [SerializeField] private float maxLookAngle = 85f;
 
-    [SerializeField] private CharacterController controller;
-    private float verticalVelocity;
+    private CharacterController controller;
+    private Vector3 velocity;
+    private float xRotation;
+
+    private void Awake()
+    {
+        controller = GetComponent<CharacterController>();
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
 
     private void Update()
     {
-        Keyboard keyboard = Keyboard.current;
+        Move();
+    }
 
-        if (keyboard == null)
-            return;
+    private void Move()
+    {
+        bool isGrounded = controller.isGrounded;
 
-        // Read movement input from WASD or the arrow keys.
-        float horizontalInput = 0f;
-        float verticalInput = 0f;
+        // Небольшая прижимающая сила, чтобы игрок стабильно стоял на земле
+        if (isGrounded && velocity.y < 0f)
+            velocity.y = -2f;
 
-        if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
-            horizontalInput -= 1f;
+        float x = Input.GetAxisRaw("Horizontal");
+        float z = Input.GetAxisRaw("Vertical");
+        float speed = Input.GetKey(KeyCode.LeftShift) ? sprintSpeed : walkSpeed;
 
-        if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
-            horizontalInput += 1f;
+        Vector3 move = (transform.right * x + transform.forward * z).normalized;
+        controller.Move(move * speed * Time.deltaTime);
 
-        if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
-            verticalInput -= 1f;
+        // Прыжок: v = sqrt(h * -2 * g)
+        if (Input.GetButtonDown("Jump") && isGrounded)
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
-        if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
-            verticalInput += 1f;
-
-        // Move relative to the player's facing direction.
-        Vector3 moveDirection =
-            transform.right * horizontalInput +
-            transform.forward * verticalInput;
-
-        // Prevent faster movement when moving diagonally.
-        moveDirection = Vector3.ClampMagnitude(moveDirection, 1f);
-
-        // Run while either Shift key is held.
-        bool isRunning =
-            keyboard.leftShiftKey.isPressed ||
-            keyboard.rightShiftKey.isPressed;
-
-        float currentSpeed = isRunning ? runSpeed : walkSpeed;
-
-        // Keep the player grounded and check for a jump.
-        if (controller.isGrounded)
-        {
-            if (verticalVelocity < 0f)
-                verticalVelocity = -2f;
-
-            // Jump when the Space key is pressed.
-            if (keyboard.spaceKey.isPressed)
-                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        }
-
-        // Apply gravity over time.
-        verticalVelocity += gravity * Time.deltaTime;
-
-        Vector3 movement = moveDirection * currentSpeed;
-        movement.y = verticalVelocity;
-
-        controller.Move(movement * Time.deltaTime);
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
     }
 }
+

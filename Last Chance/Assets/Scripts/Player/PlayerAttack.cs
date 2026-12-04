@@ -44,6 +44,9 @@ public class PlayerAttack : MonoBehaviour
     {
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
+        MakeRandomSound();
+        Debug.Log("Shot"); 
+
         if (Physics.Raycast(ray, out RaycastHit hit, fireRange, hitLayers))
         {
             
@@ -52,7 +55,9 @@ public class PlayerAttack : MonoBehaviour
 
     private void ToSmash()
     {
-        playerAnimator.CrossFade($"{weapon}Attack", 0, 0);
+        Debug.Log("Hit");
+
+      //  playerAnimator.CrossFade($"{weapon}Attack", 0, 0);
         MakeRandomSound();
     }
 
