@@ -1,6 +1,6 @@
-
 using UnityEngine;
 using UnityEngine.AI;
+using System.Collections.Generic;
 
 public class MonsterAI : MonoBehaviour
 {
@@ -10,7 +10,7 @@ public class MonsterAI : MonoBehaviour
 
     [Header("Обнаружение игрока")]
     public float viewRadius = 12f;
-    [Range(0, 360)]
+
     public float viewAngle = 120f;
     public LayerMask obstacleMask;
 
@@ -27,6 +27,21 @@ public class MonsterAI : MonoBehaviour
 
     [Header("Ссылки")]
     public NavMeshAgent agent;
+    public Animator animator;
+    public AudioSource audioSource;
+
+    public List<AudioClip> clips;
+
+    [Header("Анимация")]
+    [Tooltip("Минимальная скорость, с которой включается Walk")]
+    public float walkThreshold = 0.1f;
+
+    [Tooltip("Через сколько секунд после смерти удалить объект (по длине анимации Dead)")]
+    public float destroyDelay = 3f;
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly int AttackHash = Animator.StringToHash("Attack");
+    private static readonly int DeadHash = Animator.StringToHash("Dead");
 
     private bool chasing;
     private bool dead;
@@ -43,6 +58,9 @@ public class MonsterAI : MonoBehaviour
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
 
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
         startPosition = transform.position;
 
         nextIdleTime = Random.Range(idleMinTime, idleMaxTime);
@@ -52,6 +70,8 @@ public class MonsterAI : MonoBehaviour
 
     private void Update()
     {
+        UpdateAnimation();
+
         if (dead || playerDead || player == null)
             return;
 
@@ -69,6 +89,24 @@ public class MonsterAI : MonoBehaviour
         }
 
         IdleBehaviour();
+    }
+
+    // Обновление анимации: Idle <-> Walk по скорости агента
+    private void UpdateAnimation()
+    {
+        if (animator == null)
+            return;
+
+        float speed = 0f;
+
+        if (agent != null && agent.enabled && !agent.isStopped)
+            speed = agent.velocity.magnitude;
+
+        // Если скорость ниже порога — считаем, что монстр стоит
+        if (speed < walkThreshold)
+            speed = 0f;
+
+        animator.SetFloat(SpeedHash, speed, 0.1f, Time.deltaTime);
     }
 
     // Проверка видимости игрока
@@ -161,11 +199,15 @@ public class MonsterAI : MonoBehaviour
 
         if (attackTimer <= 0f)
         {
+            if (animator != null)
+                animator.SetTrigger(AttackHash);
+
             PlayerHealth playerHealth =
                 player.GetComponent<PlayerHealth>();
 
             if (playerHealth != null)
             {
+                
                 playerHealth.TakeDamage(attackDamage);
             }
 
@@ -231,6 +273,8 @@ public class MonsterAI : MonoBehaviour
 
         health -= damage;
 
+        RandomizeHitSound(); 
+
         if (health <= 0)
         {
             Die();
@@ -246,10 +290,20 @@ public class MonsterAI : MonoBehaviour
 
         agent.enabled = false;
 
-        // Здесь можно добавить анимацию смерти
-        Destroy(gameObject, 3f);
-    }
+        if (animator != null)
+        {
+            // Сбрасываем незавершённый триггер атаки, иначе он может прервать смерть
+            animator.ResetTrigger(AttackHash);
+            animator.CrossFade(DeadHash, 0.1f, 0);
+        }
 
+        Destroy(gameObject, destroyDelay);
+    }
+    private void RandomizeHitSound()
+    {
+        audioSource.clip = clips[Random.Range(0, clips.Count)];
+        audioSource.Play();
+    }
     // Смерть игрока
     public void OnPlayerDeath()
     {

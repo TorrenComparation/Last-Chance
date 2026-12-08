@@ -154,9 +154,11 @@ GameObject:
   - component: {fileID: 9072003753301481805}
   - component: {fileID: 7204250124612986318}
   - component: {fileID: 4786829111147332422}
+  - component: {fileID: 3394062868888778303}
+  - component: {fileID: 400715110241727827}
   m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -270,6 +272,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Playerhealth
   maxHealth: 100
+  damageOverlay: {fileID: 0}
+  flashAlpha: 0.4
+  flashFadeTime: 0.4
+  hurtSource: {fileID: 400715110241727827}
+  hurtSounds:
+  - {fileID: 8300000, guid: 59f2be725ff6f63409f26ea5d82880ee, type: 3}
   deathTrigger: Death
   controlsToDisable: []
   onDeath:
@@ -278,6 +286,7 @@ MonoBehaviour:
   controller: {fileID: 4951539817534245811}
   animator: {fileID: 978367900200447247}
   playerMovement: {fileID: 7204250124612986318}
+  currentHealth: 0
 --- !u!143 &4951539817534245811
 CharacterController:
   m_ObjectHideFlags: 0
@@ -339,6 +348,8 @@ MonoBehaviour:
   gravity: -20
   mouseSensitivity: 2
   maxLookAngle: 85
+  playerAnimator: {fileID: 978367900200447247}
+  animationTransitionTime: 0.15
 --- !u!114 &4786829111147332422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -353,14 +364,126 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapomAttack
   weapon: 1
   playerAnimator: {fileID: 978367900200447247}
-  startTimeBetweenAttack: 0.3
   attackSource: {fileID: 0}
   weaponsConfig: {fileID: 11400000, guid: b81469fb274c2d040adc62238fec0a7b, type: 2}
   playerCamera: {fileID: 534817079595310151}
-  fireRange: 100
   hitLayers:
     serializedVersion: 2
     m_Bits: 64
+  enemyLayerName: Enemy
+  fireRange: 100
+  meleeRange: 2.5
+  drawDebug: 1
+--- !u!114 &3394062868888778303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9060948582953000555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2c729df56497a54781c903191dbcc46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  items: []
+--- !u!82 &400715110241727827
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9060948582953000555}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 59f2be725ff6f63409f26ea5d82880ee, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &9146901170663168780
 GameObject:
   m_ObjectHideFlags: 0

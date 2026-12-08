@@ -47,7 +47,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: PlayerPivot/Pistol
+    path: Pistol
   m_PositionCurves:
   - curve:
       serializedVersion: 2
@@ -82,7 +82,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: PlayerPivot/Pistol
+    path: Pistol
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -116,7 +116,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: PlayerPivot/Pistol/Pistol1_Base/Pistol1_Bolt
+    path: Pistol/Pistol1_Base/Pistol1_Bolt
   m_ScaleCurves: []
   m_FloatCurves: []
   m_PPtrCurves: []
@@ -128,7 +128,7 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 1244017182
+      path: 2776443277
       attribute: 1
       script: {fileID: 0}
       typeID: 4
@@ -138,7 +138,7 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     - serializedVersion: 2
-      path: 2711894170
+      path: 1133160649
       attribute: 1
       script: {fileID: 0}
       typeID: 4
@@ -148,7 +148,7 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     - serializedVersion: 2
-      path: 1244017182
+      path: 2776443277
       attribute: 4
       script: {fileID: 0}
       typeID: 4
@@ -214,7 +214,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.x
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -253,7 +253,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.y
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -292,7 +292,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.z
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -331,7 +331,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.x
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 16
@@ -370,7 +370,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.y
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 16
@@ -409,7 +409,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 16
@@ -448,7 +448,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.x
-    path: PlayerPivot/Pistol/Pistol1_Base/Pistol1_Bolt
+    path: Pistol/Pistol1_Base/Pistol1_Bolt
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -487,7 +487,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.y
-    path: PlayerPivot/Pistol/Pistol1_Base/Pistol1_Bolt
+    path: Pistol/Pistol1_Base/Pistol1_Bolt
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -526,7 +526,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.z
-    path: PlayerPivot/Pistol/Pistol1_Base/Pistol1_Bolt
+    path: Pistol/Pistol1_Base/Pistol1_Bolt
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -539,7 +539,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -551,7 +551,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 0
@@ -563,7 +563,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: PlayerPivot/Pistol
+    path: Pistol
     classID: 4
     script: {fileID: 0}
     flags: 0

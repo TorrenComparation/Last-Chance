@@ -21,6 +21,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 59b305190cdba4349ae578e4ceef2299, type: 3}
     extraSounds:
     - {fileID: 8300000, guid: 3b1f3d72c0da37b41ab97ee067da9733, type: 3}
+    damage: 4
+    reloadTime: 0.3
   meleeWeapons:
   - weapon: 0
     attackSound:
@@ -30,3 +32,5 @@ MonoBehaviour:
     extraSounds:
     - {fileID: 8300000, guid: ca312b171724ecb41b1e621f0a0f7115, type: 3}
     - {fileID: 8300000, guid: bc071f0f7f948ca4da00c90b688da7a4, type: 3}
+    damage: 10
+    reloadTime: 1
